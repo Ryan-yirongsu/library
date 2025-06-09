@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>选课清单</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div th:if="${enrollments != null}">
+    <h1><span th:text="${student.name}"></span>的选修课程</h1>
+    <table>
+        <tr>
+            <th>id</th>
+            <th>课程</th>
+            <th>授课老师</th>
+        </tr>
+        <tr th:each="enrollment : ${enrollments}">
+            <td th:text="${enrollment.getCourse().getId()}"></td>
+            <td th:text="${enrollment.getCourse().getName()}"></td>
+            <td th:text="${enrollment.getCourse().getTeacher()}"></td>
+    </table>
+</div>
+<p><a href="/student">返回</a></p>
+</body>
+</html>

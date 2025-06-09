@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>选课学生名单查询</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h1>选课学生名单查询</h1>
+<form action="/enrollment" method="get">
+    <label for="course">选择课程</label>
+    <select id="course" name="courseId" onchange="this.form.submit()">
+        <option value=""> -- 请选择课程 --</option>
+        <option th:each="course: ${courses}"
+                th:value="${course.id}"
+                th:selected="${param.courseId} == ${course.id}"
+                th:text="${course.name}">
+        </option>
+    </select>
+</form>
+
+<div th:if="${students != null}">
+    <h2>选修<span th:text="${course.name}"></span>的学生名单</h2>
+
+    <table>
+        <tr>
+            <th>id</th>
+            <th>姓名</th>
+            <th>年龄</th>
+        </tr>
+        <tr th:each="student : ${students}">
+            <td th:text="${student.id}"></td>
+            <td th:text="${student.name}"></td>
+            <td th:text="${student.age}"></td>
+    </table>
+</div>
+</body>
+</html>

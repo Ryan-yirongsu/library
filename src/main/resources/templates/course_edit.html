@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>编辑课程</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h1>编辑课程</h1>
+<form action="/course/add" method="post" th:object="${courses}">
+  <input type="hidden" name="id" th:value="*{id}">
+  <div>
+    <label for="name">课程名称：</label>
+    <input type="text" id="name" th:field="*{name}" required>
+  </div>
+  <div>
+    <label for="teacher">授课老师</label>
+    <input type="text" id="teacher" th:field="*{teacher}" required>
+  </div>
+  <button type="submit">保存</button>
+</form>
+<p><a href="/course">返回</a></p>
+</body>
+</html>

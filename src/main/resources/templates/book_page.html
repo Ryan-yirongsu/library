@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h3>Search Books</h3>
+<form action="/book" method="GET" >
+  <input type="text" name="title" placeholder="Search Book">
+    <button type="submit">Search</button>
+</form>
+
+<table>
+  <tr>
+    <th>#</th>
+    <th>Isbn</th>
+    <th>Title</th>
+    <th>Author</th>
+    <th>Publicationyear</th>
+    <th>Publisher</th>
+    <th>Available</th>
+  </tr>
+  <tr th:each="book : ${books}">
+    <td th:text="${book.id}"></td>
+    <td th:text="${book.isbn}"></td>
+    <td th:utext="${book.title}"></td>
+    <td th:utext="${book.author}"></td>
+    <td th:text="${book.publicationyear}"></td>
+    <td th:utext="${book.publisher}"></td>
+    <td th:text="${book.available}"></td>
+</table>
+</body>
+</html>

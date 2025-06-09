@@ -1,0 +1,177 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 40px auto;
+    text-align: center;
+    max-width: 800px;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f8f8;
+}
+
+h1, h2 {
+    color: #d32f2f;
+    margin-bottom: 20px;
+}
+
+form {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: inline-block;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+table {
+    width: 80%;
+    border-collapse: collapse;
+    margin: 30px auto;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+th, td {
+    border: 1px solid #e0e0e0;
+    padding: 12px 15px;
+    text-align: left;
+}
+
+th {
+    background-color: #f0f0f0;
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: #f5f5f5;
+}
+
+tr:hover {
+    background-color: #f0f8ff;
+}
+
+/* 鍒楄〃鏍峰紡 */
+ul {
+    list-style-type: none; /* 绉婚櫎榛樿鐨勯」鐩鍙� */
+    padding: 0;
+    margin: 20px auto;
+    width: 80%; /* 鍒楄〃瀹藉害 */
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+li a {
+    display: block;
+    padding: 10px 15px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #333;
+    transition: background-color 0.3s ease; /* 娣诲姞杩囨浮鏁堟灉 */
+}
+
+li a:hover {
+    background-color: #f0f0f0;
+}
+
+/* 閽堝鏂囨湰杈撳叆妗嗙殑鏍峰紡 */
+input[type="text"] {
+    width: calc(100% - 22px); /* 鑰冭檻鍐呰竟璺濆拰杈规 */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    box-sizing: border-box; /* 纭繚 padding 鍜� border 涓嶄細澧炲姞鍏冪礌鐨勬€诲搴� */
+}
+
+input[type="text"]:focus {
+    border-color: #d32f2f;
+    outline: none; /* 绉婚櫎榛樿鐨� focus 杞粨 */
+    box-shadow: 0 0 5px rgba(211, 47, 47, 0.5); /* 娣诲姞涓€涓仛鐒︽椂鐨勯槾褰辨晥鏋� */
+}
+
+/* 閽堝鏁板瓧杈撳叆妗嗙殑鏍峰紡 */
+input[type="number"] {
+    width: calc(100% - 22px); /* 鑰冭檻鍐呰竟璺濆拰杈规 */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+input[type="number"]:focus {
+    border-color: #d32f2f;
+    outline: none;
+    box-shadow: 0 0 5px rgba(211, 47, 47, 0.5);
+}
+
+/* 浣犲彲鑳借繕闇€瑕佽皟鏁� label 鐨勬牱寮忥紝浣垮叾涓庤緭鍏ユ瀵归綈鏇村ソ */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    text-align: left; /* 璁� label 鏂囨湰宸﹀榻愶紝閫氬父琛ㄥ崟涓洿甯歌 */
+}
+
+button[type="submit"] {
+    background-color: #4CAF50; /* 缁胯壊鑳屾櫙 */
+    color: white; /* 鐧借壊鏂囧瓧 */
+    padding: 10px 20px; /* 涓婁笅 10px锛屽乏鍙� 20px 鐨勫唴杈硅窛 */
+    border: none; /* 绉婚櫎杈规 */
+    border-radius: 6px; /* 鍦嗚 */
+    font-size: 16px; /* 瀛椾綋澶у皬 */
+    cursor: pointer; /* 榧犳爣鎮仠鏃舵樉绀烘墜鍨� */
+    transition: background-color 0.3s ease; /* 娣诲姞鑳屾櫙棰滆壊杩囨浮鏁堟灉 */
+}
+
+button[type="submit"]:hover {
+    background-color: #45a049; /* 榧犳爣鎮仠鏃剁◢寰彉娣辩殑缁胯壊 */
+}
+
+button[type="submit"]:focus {
+    outline: none; /* 绉婚櫎榛樿鐨� focus 杞粨 */
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.7); /* 娣诲姞涓€涓仛鐒︽椂鐨勯槾褰辨晥鏋� */
+}
+
+button[type="submit"]:active {
+    background-color: #3d8b40; /* 榧犳爣鐐瑰嚮鏃剁殑鏇存繁缁胯壊 */
+    transform: translateY(1px); /* 杞诲井鍚戜笅绉诲姩锛屼骇鐢熸寜鍘嬫晥鏋� */
+}
+
+.alert {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}

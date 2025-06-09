@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Category</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Description</th>
+        </tr>
+        <tr th:each="cat : ${categories}">
+            <td th:text="${cat.id}"></td>
+            <td th:text="${cat.name}"></td>
+            <td th:text="${cat.description}"></td>
+    </table>
+</body>
+</html>

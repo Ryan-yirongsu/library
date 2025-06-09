@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>学生列表</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h1>学生列表</h1>
+
+<div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+<div th:if="${errormessage}" class="alert alert-danger" th:text="${errormessage}"></div>
+<h3>Search Students</h3>
+<form action="/student" method="GET" >
+  <input type="text" name="title" placeholder="Search Student">
+  <button type="submit">Search</button>
+</form>
+
+<table>
+  <tr>
+    <th>id</th>
+    <th>姓名</th>
+    <th>年龄</th>
+    <th>性别</th>
+    <th>操作</th>
+  </tr>
+  <tr th:each="student : ${students}">
+    <td th:text="${student.id}"></td>
+    <td th:utext="${student.name}"></td>
+    <td th:text="${student.age}"></td>
+    <td th:text="${student.gender}"></td>
+    <td>
+      <a th:href="@{/student/edit/{id}(id=${student.id})}">修改</a>
+      <a th:href="@{/student/delete/{id}(id=${student.id})}"
+         onclick="return confirm('确定要删除吗')">删除</a>
+      <a th:href="@{/student/enrollment/{id}(id=${student.id})}">选课</a>
+    </td>
+
+
+</table>
+
+<p>
+  <a href="student/add">新增学生</a>
+  <a href="/">返回首页</a>
+</p>
+</body>
+</html>

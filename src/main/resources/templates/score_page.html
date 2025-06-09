@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>学生成绩列表</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<form th:action="@{/score}" method="get">
+  <label for="score">选择成绩：</label>
+  <select name="minScore" id="score" onchange="this.form.submit()">
+    <option value="">请选择分数线</option>
+    <option value="92">92</option>
+    <option value="91">91</option>
+    <option value="90">90</option>
+    <option value="89">89</option>
+    <option value="88">88</option>
+  </select>
+</form>
+<div th:if="${message}" class="alert-success">
+  <p th:text="${message}"></p>
+</div>
+
+<table>
+  <tr>
+    <th>id</th>
+    <th>姓名</th>
+    <th>年龄</th>
+    <th>性别</th>
+  </tr>
+  <tr th:each="student : ${students}">
+    <td th:text="${student.id}"></td>
+    <td th:text="${student.name}"></td>
+    <td th:text="${student.age}"></td>
+    <td th:text="${student.gender}"></td>
+  </tr>
+</table>
+<a href="/">返回首页</a>
+</body>
+</html>
