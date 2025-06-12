@@ -4,10 +4,14 @@ import com.example.library.data.entity.BookEntity
 import com.example.library.data.entity.CategoryEntity
 import com.example.library.data.entity.CourseEntity
 import com.example.library.data.entity.StudentEntity
+import com.example.library.data.entity.UserEntity
 import com.example.library.web.model.Book
 import com.example.library.web.model.Category
 import com.example.library.web.model.Course
 import com.example.library.web.model.Student
+import com.example.library.web.model.User
+import org.springframework.security.crypto.bcrypt.BCrypt
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder
 
 fun CategoryEntity.toCategory() = Category(
     this.id,
@@ -49,4 +53,21 @@ fun Course.toCourseEntity() = CourseEntity(
     id = this.id,
     name = this.name,
     teacher = this.teacher
+)
+
+fun UserEntity.toUser() = User(
+    id = this.id,
+    username = this.username,
+    password = this.password,
+    firstname = this.firstname,
+    lastname = this.lastname,
+    email = this.email,
+)
+
+fun User.toUserEntity() = UserEntity(
+    username = this.username,
+    password = BCryptPasswordEncoder().encode(this.password),
+    firstname = this.firstname,
+    lastname = this.lastname,
+    email = this.email,
 )

@@ -6,35 +6,35 @@ import java.time.LocalDate
 
 @Entity
 @Table(name = "users")
-open class UserEntity {
+open class UserEntity (
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "userid", nullable = false)
-    open var id: Int = 0
+    open var id: Int = 0,
 
     @Column(name = "username", nullable = false)
-    open var username: String = "default"
+     var username: String = "",
 
     @Column(name = "password", nullable = false)
-    open var password: String = "default"
+     var password: String = "",
 
     @Column(name = "firstname", nullable = false)
-    open var firstname: String = "default"
+     var firstname: String = "",
 
     @Column(name = "lastname", nullable = false)
-    open var lastname: String = "default"
+     var lastname: String = "",
 
     @Column(name = "email")
-    open var email: String = "default"
+     var email: String = "",
 
     @Column(name = "phonenumber", length = 20)
-    open var phonenumber: String = "default"
+    var phonenumber: String = "",
 
     @ColumnDefault("CURRENT_DATE")
     @Convert(disableConversion = true)
     @Column(name = "registrationdate")
-    open var registrationdate: LocalDate? = null
+     var registrationdate: LocalDate? = null,
 
     @Column(name = "address", length = Integer.MAX_VALUE)
-    open var address: String = "default"
-}
+    var address: String = ""
+)
