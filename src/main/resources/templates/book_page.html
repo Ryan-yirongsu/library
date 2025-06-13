@@ -1,35 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
 <head>
-  <meta charset="UTF-8">
-  <title>Book</title>
-  <link rel="stylesheet" th:href="@{/style.css}">
+  <title>Search Books</title>
 </head>
 <body>
-<h3>Search Books</h3>
-<form action="/book" method="GET" >
-  <input type="text" name="title" placeholder="Search Book">
-    <button type="submit">Search</button>
-</form>
 
-<table>
-  <tr>
-    <th>#</th>
-    <th>Isbn</th>
-    <th>Title</th>
-    <th>Author</th>
-    <th>Publicationyear</th>
-    <th>Publisher</th>
-    <th>Available</th>
-  </tr>
-  <tr th:each="book : ${books}">
-    <td th:text="${book.id}"></td>
-    <td th:text="${book.isbn}"></td>
-    <td th:utext="${book.title}"></td>
-    <td th:utext="${book.author}"></td>
-    <td th:text="${book.publicationyear}"></td>
-    <td th:utext="${book.publisher}"></td>
-    <td th:text="${book.available}"></td>
-</table>
+<div layout:fragment="content">
+  <div class="card shadow-lg border-primary mx-auto my-5" style="max-width: 500px;">
+    <div class="card-body">
+      <h3 class="text-center mb-4 text-info">图书搜索与借阅</h3>
+      <form action="/book" method="get">
+        <div class="mb-3">
+          <label for="title" class="form-label fw-bold text-secondary">按书名/作者/出版商搜索:</label>
+          <input type="text" id="title" name="title" class="form-control border-info"
+                 placeholder="请输入书名或作者" aria-label="搜索书名或作者" required
+                 minlength="3">
+        </div>
+        <div class="d-grid gap-2">
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-search me-2"></i> 搜索
+          </button>
+        </div>
+        <p id="validation-message" class="text-danger mt-3" style="display: none;">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i> 请至少输入三个字符进行搜索。
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <div class="container mt-5">
+    <div th:if="${message}" class="alert alert-success message-box" role="alert">
+      <span th:text="${message}"></span>
+    </div>
+    <div th:if="${success}" class="alert alert-success message-box" role="alert">
+      <span th:text="${success}"></span>
+    </div>
+    <div th:if="${error}" class="alert alert-danger message-box" role="alert">
+      <span th:text="${error}"></span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-striped table-hover table-bordered border-primary text-secondary">
+        <thead class="bg-warning text-dark">
+        <tr class="text-center">
+          <th>#</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Publisher</th>
+          <th>Year</th>
+          <th>ISBN</th>
+          <th class="text-center">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="book,status : ${books}">
+          <td class="text-center text-primary" th:text="${status.index + 1}"></td>
+          <td th:utext="${book.title}"></td>
+          <td th:utext="${book.author}"></td>
+          <td th:utext="${book.publisher}"></td>
+          <td th:text="${book.publicationyear}"></td>
+          <td th:text="${book.isbn}"></td>
+          <td class="text-center">
+            <form th:action="@{/cart/add/{id}(id=${book.id})}" method="post">
+              <input type="hidden" name="searchTerm" th:value="${searchTerm}">
+              <button type="submit" class="btn btn-sm"
+                      th:classappend="${book.available ? 'btn-success' : 'btn-danger'}"
+                      th:disabled="${!book.available}">
+                <span th:text="${book.available ? '借阅' : '已借出'}"></span>
+              </button>
+            </form>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="alert alert-primary mt-4 text-center" role="alert">
+      <i class="bi bi-book me-2"></i> 发现您感兴趣的书籍，点击借阅！
+    </div>
+  </div>
+</div>
 </body>
 </html>
