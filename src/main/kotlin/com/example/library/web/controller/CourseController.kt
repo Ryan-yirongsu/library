@@ -34,6 +34,7 @@ class CourseController(
         model["coursePage"] = courses
         model["currentPage"] = page
         model["PageSize"] = size
+        model["activePage"]="course"
         return "course_page"
     }
 
