@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Your Cart</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <div class="container mt-4">
+        <div th:if="${message}" class="alert alert-success message-box" role="alert">
+            <span th:text="${message}"></span>
+        </div>
+        <div th:if="${success}" class="alert alert-success message-box" role="alert">
+            <span th:text="${success}"></span>
+        </div>
+        <div th:if="${error}" class="alert alert-danger message-box" role="alert">
+            <span th:text="${error}"></span>
+        </div>
+
+        <div th:if="${#lists.isEmpty(cartItems)}" class="alert alert-info">
+            您的借阅清单是空的。 <a href="/books">去浏览书籍</a>。
+        </div>
+        <div th:unless="${#lists.isEmpty(cartItems)}">
+            <div class="container mt-5"><h3 class="text-center mb-4 text-info">我的借阅清单</h3>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-bordered border-primary text-secondary">
+                        <thead class="bg-warning text-dark">
+                        <tr class="text-center">
+                            <th>#</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>ISBN</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="item,status : ${cartItems}">
+                            <td class="text-center text-primary" th:text="${status.index + 1}"></td>
+                            <td class="text-start" th:text="${item.book.title}"></td>
+                            <td class="text-start" th:text="${item.book.author}"></td>
+                            <td class="text-center" th:text="${item.book.isbn}"></td>
+                            <td class="text-center">
+                                <form th:action="@{/cart/remove/{id}(id=${item.book.id})}" method="post"
+                                      style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="bi bi-x-circle me-1"></i>移除
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="alert alert-info mt-4 text-center" role="alert">
+                    <i class="bi bi-cart me-2"></i> 确认您的借阅选择，或移除不想要的图书。
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <div>
+                    <form th:action="@{/cart/clear}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-warning">清空借阅清单</button>
+                    </form>
+                </div>
+                <div>
+                    <form th:action="@{/cart/borrow}" method="post">
+                        <button type="submit" class="btn btn-success">确认借阅</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
