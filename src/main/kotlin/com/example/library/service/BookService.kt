@@ -2,6 +2,7 @@ package com.example.library.service
 
 import com.example.library.data.entity.BookEntity
 import com.example.library.data.repository.BookRepository
+import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 
 @Service
@@ -23,4 +24,6 @@ class BookService(private val bookRepository: BookRepository) {
         val regex = Regex(Regex.escape(searchTerm), RegexOption.IGNORE_CASE)
         return text.replace(regex){"<span style='color:red;'>${it.value}</span>"}
     }
+    fun getBook(id:Int) = bookRepository.findById(id.toLong())
+        .map{it.toBook()}.orElseThrow { RuntimeException("Book $id not found!") }
 }
