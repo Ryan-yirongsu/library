@@ -1,6 +1,5 @@
 package com.example.library.web.controller
 
-import com.example.library.data.entity.BookEntity
 import org.springframework.ui.Model
 import com.example.library.service.BookService
 import com.example.library.service.CartService
@@ -11,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 
 @Controller
-@RequestMapping("/book")
+@RequestMapping("/books")
 class BookController(
     private val bookService: BookService,
     private val cartService: CartService

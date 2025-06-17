@@ -33,7 +33,7 @@ class CartController(
             redirectAttributes["error"] = "${book.title} cannot be added to cart"
         }
 
-        return "redirect:/book?title=${searchTerm}"
+        return "redirect:/books?title=${searchTerm}"
     }
 
     @GetMapping

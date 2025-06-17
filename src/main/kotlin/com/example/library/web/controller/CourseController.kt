@@ -1,7 +1,5 @@
 package com.example.library.web.controller
 
-import com.example.library.data.entity.CourseEntity
-import com.example.library.data.repository.CourseRepository
 import com.example.library.service.CourseService
 import com.example.library.service.StudentService
 import com.example.library.service.toCourse
@@ -10,16 +8,10 @@ import com.example.library.web.model.Course
 import com.example.library.web.model.Enrollment
 import com.example.library.web.model.Student
 import org.springframework.data.domain.Page
-import org.springframework.data.domain.PageRequest
 import org.springframework.stereotype.Controller
-import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.ui.Model
 import org.springframework.ui.set
-import org.springframework.web.bind.annotation.GetMapping
-import org.springframework.web.bind.annotation.ModelAttribute
-import org.springframework.web.bind.annotation.PathVariable
-import org.springframework.web.bind.annotation.PostMapping
-import org.springframework.web.bind.annotation.RequestParam
+import org.springframework.web.bind.annotation.*
 
 @Controller
 class CourseController(

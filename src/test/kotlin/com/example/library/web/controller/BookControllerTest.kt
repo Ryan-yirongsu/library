@@ -1,8 +1,6 @@
 package com.example.library.web.controller
 import com.example.library.service.BookService
-import com.example.library.service.CategoryService
 import com.example.library.web.model.Book
-import com.example.library.web.model.Category
 import org.hamcrest.Matchers.containsString
 import org.hamcrest.Matchers.hasSize
 import org.mockito.kotlin.whenever
@@ -34,7 +32,7 @@ class BookControllerTest {
         )
         whenever(bookService.getAllBooks()).thenReturn(book)
 
-        mockMvc.perform(get("/book"))
+        mockMvc.perform(get("/books"))
             .andExpect(status().isOk)
             .andExpect(view().name("book_page"))
             .andExpect(model().attribute("books", hasSize<Book>(3)))
