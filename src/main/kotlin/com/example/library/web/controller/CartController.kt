@@ -2,7 +2,11 @@ package com.example.library.web.controller
 
 import com.example.library.service.BookService
 import com.example.library.service.CartService
+import com.example.library.service.LoanService
+import com.example.library.web.model.User
 import org.springframework.dao.DuplicateKeyException
+import org.springframework.security.core.annotation.AuthenticationPrincipal
+import org.springframework.security.core.userdetails.UserDetails
 import org.springframework.stereotype.Controller
 import org.springframework.ui.Model
 import org.springframework.ui.set
@@ -17,7 +21,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes
 @RequestMapping("/cart")
 class CartController(
     private val bookService: BookService,
-    private val cartService: CartService
+    private val cartService: CartService,
+    private val loanService: LoanService
 ) {
     @PostMapping("/add/{bookId}")
     fun addToCart(
@@ -58,5 +63,20 @@ class CartController(
         cartService.removeItem(bookId)
         redirectAttributes.addFlashAttribute("message", "Removed Success")
         return "redirect:/cart"
+    }
+
+    @PostMapping("/borrow")
+    fun borrowBooks(
+        redirectAttributes: RedirectAttributes,
+        @AuthenticationPrincipal user: User
+    ):String {
+        loanService.borrowBooks(user.id, cartService.items)
+            .onSuccess {
+                cartService.clearCart()
+            redirectAttributes.addFlashAttribute("success", "Borrowed Success") }
+            .onFailure {
+                redirectAttributes.addFlashAttribute("error", "Failed to borrow your cart")
+            }
+        return "redirect:/loan"
     }
 }

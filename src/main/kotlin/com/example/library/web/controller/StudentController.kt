@@ -11,7 +11,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes
 
 @Controller
 @RequestMapping("/student")
-class StudentController(private val studentService: StudentService, private val studentRepository: StudentRepository) {
+class StudentController(private val studentService: StudentService) {
 
 //    @GetMapping
 //    fun GetAllStudent(

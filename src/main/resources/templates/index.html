@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Home</title>
+  <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href=" ">Library System</a >
+  </div>
+</nav>
+
+<div class="container mt-5 text-center">
+  <h1 class="mb-4">Welcome to the library system</h1>
+  <div class="list-group">
+    <a href="/category" class="list-group-item list-group-item-action">📚 Book Category</a >
+    <a href="/books" class="list-group-item list-group-item-action">📖 Book List</a >
+  </div>
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

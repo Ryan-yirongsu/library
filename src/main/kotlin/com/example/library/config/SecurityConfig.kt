@@ -32,7 +32,7 @@ class SecurityConfig(private val userService: UserService) {
             .authorizeHttpRequests{ requests ->
                 requests
                     .requestMatchers(
-                        "/","/api/*","/login", "/api/*",
+                        "/","/api/books/*","/login", "/api/*",
                         "/js/*","/css/*","/img/*","/api/rest/*","/register"
                     ).permitAll()
                     .anyRequest().authenticated()

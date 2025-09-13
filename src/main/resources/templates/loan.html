@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <title>Loan</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+  <div class="container mt-4">
+    <div th:if="${message}" class="alert alert-success message-box" role="alert">
+      <span th:text="${message}"></span>
+    </div>
+    <div th:if="${success}" class="alert alert-success message-box" role="alert">
+      <span th:text="${success}"></span>
+    </div>
+    <div th:if="${error}" class="alert alert-danger message-box" role="alert">
+      <span th:text="${error}"></span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(loans)}" class="alert alert-info">
+      您还没有借阅任何书籍。 <a href=" ">去浏览书籍</a >。
+    </div>
+    <div th:unless="${#lists.isEmpty(loans)}">
+      <div class="container mt-5"><h3 class="text-center mb-4 text-info">我的全部借阅情况</h3>
+        <div class="table-responsive">
+          <table class="table table-striped table-hover table-bordered border-primary text-secondary">
+            <thead class="bg-warning text-dark">
+            <tr class="text-center">
+              <th>#</th>
+              <th>Title</th>
+              <th>Borrow Date</th>
+              <th>Due Date</th>
+              <th>Return Date</th>
+              <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="loan,status : ${loans}">
+              <td class="text-center text-primary" th:text="${status.index + 1}"></td>
+              <td th:text="${loan.book.title}"></td>
+              <td th:text="${loan.borrowdate}"></td>
+              <td th:text="${loan.duedate}"></td>
+              <td th:text="${loan.returndate}"></td>
+              <td th:text="${loan.status}"></td>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
